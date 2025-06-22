@@ -11,7 +11,7 @@ import QuotationCard from '@/components/quotationCard'
 import { hourlyData, weatherCurrentData } from './actions/weatherData'
 
 
-function page() {
+function Page() {
 
   const [weatherdata, setweatherdata] = useState({})
   const [hourly, sethourly] = useState(null)
@@ -101,4 +101,4 @@ function page() {
   )
 }
 
-export default page
+export default Page
