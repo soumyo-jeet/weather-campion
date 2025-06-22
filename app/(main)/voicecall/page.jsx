@@ -210,9 +210,9 @@ export default function VoiceChat() {
     }, [callStatus, isProcessing]);
 
     return (
-        <div className="flex h-screen bg-gray-100 bg-gradient-to-br from-blue-50 to-indigo-50 p-6 gap-6">
+        <div className="flex md:h-screen w-full flex-col-reverse md:flex-row bg-gray-100 bg-gradient-to-br from-blue-50 to-indigo-50 p-6 gap-6">
             {/* Left Side - AI Avatar Card */}
-            <Card className="w-1/3 flex flex-col">
+            <Card className="md:w-1/3 w-full flex flex-col">
                 <CardHeader className="flex flex-col items-center justify-center p-6">
                     <Link href='/suggestions' className='mb-5'>
                         <Button
