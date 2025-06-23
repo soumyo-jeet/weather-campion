@@ -1,5 +1,5 @@
 "use client"
-import { Bot, ArrowLeft, ContactRound, Contact, BotMessageSquare } from 'lucide-react'
+import { Bot, ArrowLeft, ContactRound, Contact, BotMessageSquare, BotOffIcon, IceCream2, HeartPlus, SearchXIcon, Search, VerifiedIcon } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import Link from 'next/link'
 import { useEffect, useState } from 'react'
@@ -7,51 +7,31 @@ import Food from './_components/Food'
 import axios from 'axios'
 import CardLoader from '@/components/cardLoader'
 import Health from './_components/Health'
+import { weatherCurrentData } from '@/app/actions/weatherData'
 
 export default function AISuggestionsPage() {
 
     const [weatherdata, setweatherdata] = useState({})
     const [loading, setloading] = useState(false)
 
-    const getLocation = async () => {
-        const position = await new Promise((resolve, reject) => {
-            navigator.geolocation.getCurrentPosition(resolve, reject);
-        });
-        return position
-    }
-
-    const weatherCurrentData = async () => {
-        const position = await getLocation()
-        try {
-            const lat = position.coords.latitude;
-            const lon = position.coords.longitude;
-            console.log(position)
-
-            const response = await axios.get(`https://api.openweathermap.org/data/2.5/weather?lat=${lat}&lon=${lon}&units=metric&appid=${process.env.NEXT_PUBLIC_WEATHER_API}`)
-            const data = response.data
-            console.log(data)
-            setweatherdata(data)
-
-        } catch (error) {
-            setweatherdata(null)
-            console.log(error)
-        }
-    }
-
     useEffect(() => {
-        try {
-            setloading(true)
-            weatherCurrentData()
-        } catch (error) {
-            console.log(error)
-        } finally {
-            setloading(false)
+        async function fetchData() {
+            try {
+                setloading(true)
+                const wd = await weatherCurrentData()
+                setweatherdata(wd)
+            } catch (error) {
+                console.log(error)
+            } finally {
+                setloading(false)
+            }
         }
+        fetchData()
     }, [])
 
 
     return (
-        <div className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-50">
+        <div className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-50 p-6">
             {/* Header with Back Button */}
             <header className="max-w-4xl mx-auto flex items-center justify-between mb-8">
                 <Link href='/'>
@@ -96,7 +76,32 @@ export default function AISuggestionsPage() {
 
                 </div>
 
-                <div className="bg-white/80 backdrop-blur-sm rounded-xl p-8 shadow-lg max-w-2xl mx-auto">
+                <div className='w-full grid grid-cols-1 gap-5'>
+                    <div className="bg-white/80 backdrop-blur-sm rounded-xl p-8 shadow-lg max-w-2xl mx-auto">
+                        <div className="flex flex-col md:flex-row items-center justify-between gap-6">
+                            <div className="flex items-center gap-4">
+                                <div className="bg-green-200 p-3 rounded-full">
+                                    <HeartPlus className="h-8 w-8 text-blue-600" />
+                                </div>
+                                <div className="text-left">
+                                    <h3 className="text-xl font-semibold text-gray-800">
+                                        Want to verify your food?
+                                    </h3>
+                                    <p className="text-gray-600">
+                                        Upload your food image and get personalized recommendations
+                                    </p>
+                                </div>
+                            </div>
+                            <Link href='/foodverify'>
+                                <Button
+                                    className="gap-2 bg-blue-600 hover:bg-blue-700"
+                                >
+                                    Verify Now <VerifiedIcon className="h-4 w-4" />
+                                </Button>
+                            </Link >
+                        </div>
+                    </div>
+                    <div className="bg-white/80 backdrop-blur-sm rounded-xl p-8 shadow-lg max-w-2xl mx-auto">
                     <div className="flex flex-col md:flex-row items-center justify-between gap-6">
                         <div className="flex items-center gap-4">
                             <div className="bg-green-200 p-3 rounded-full">
@@ -120,6 +125,9 @@ export default function AISuggestionsPage() {
                         </Link >
                     </div>
                 </div>
+                </div>
+
+
             </main>
         </div>
     )
