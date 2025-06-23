@@ -4,7 +4,7 @@ import { GoogleGenAI } from '@google/genai';
 import { Avatar, AvatarImage, AvatarFallback } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
 import { Card, CardHeader, CardContent, CardFooter } from '@/components/ui/card';
-import { ArrowLeft, BotMessageSquare, BotOffIcon, PhoneIcon, PhoneOffIcon } from 'lucide-react';
+import { ArrowLeft, BotMessageSquare, BotOffIcon, PhoneIcon, PhoneOffIcon, Send } from 'lucide-react';
 import { Textarea } from '@/components/ui/textarea';
 import { weatherCurrentData } from '@/app/actions/weatherData';
 import Link from 'next/link';
@@ -256,7 +256,7 @@ export default function VoiceChat() {
                                 <PhoneOffIcon className="mr-2" /> End Call
                             </Button>
                             <Button onClick={stopRecord} className="bg-blue-500 hover:bg-blue-600">
-                                <PhoneOffIcon className="mr-2" /> Ask
+                                <Send className="mr-2" /> Ask
                             </Button>
                         </div>
                     )}
