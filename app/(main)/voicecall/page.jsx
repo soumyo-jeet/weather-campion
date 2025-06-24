@@ -210,32 +210,32 @@ export default function VoiceChat() {
     }, [callStatus, isProcessing]);
 
     return (
-        <div className="flex h-screen flex-col-reverse md:flex-row bg-gray-100 bg-gradient-to-br from-blue-50 to-indigo-50 p-6 gap-6">
+       <div className="flex h-screen w-full flex-col md:flex-row bg-gray-100 bg-gradient-to-br from-blue-50 to-indigo-50 p-0 md:p-6 gap-0 md:gap-6">
             {/* Left Side - AI Avatar Card */}
-            <Card className="md:w-1/3 w-full flex flex-col">
-                <CardHeader className="flex flex-col items-center justify-center p-6">
-                    <Link href='/suggestions' className='mb-5'>
+            <Card className="w-full md:w-1/3 flex flex-col rounded-none md:rounded-lg shadow-lg">
+                <CardHeader className="flex flex-col items-center justify-center p-4 md:p-6">
+                    <Link href='/suggestions' className='mb-3 md:mb-5 w-full'>
                         <Button
                             variant="ghost"
-                            className="flex items-center gap-2"
+                            className="flex items-center gap-2 w-full justify-start"
                         >
                             <ArrowLeft className="h-4 w-4" />
-                            Back to Suggestions
+                            <span className="hidden md:inline">Back to Suggestions</span>
                         </Button>
                     </Link>
-                    <div className={`w-32 h-32 rounded-full bg-indigo-200 flex justify-center items-center border border-amber-400 ${(callStatus ==='active' || callStatus === 'chats') ? "animate-pulse" : null}`}>
-                        <BotMessageSquare className="text-blue-900"/>
+                    <div className={`w-24 h-24 md:w-32 md:h-32 rounded-full bg-indigo-200 flex justify-center items-center border border-amber-400 ${(callStatus ==='active' || callStatus === 'chats') ? "animate-pulse" : null}`}>
+                        <BotMessageSquare className="text-blue-900 h-8 w-8 md:h-10 md:w-10"/>
                     </div>
                 </CardHeader>
 
-                <CardContent className="flex-1 flex items-center justify-center">
-                    <div className="text-center">
+                <CardContent className="flex-1 flex items-center justify-center p-4">
+                    <div className="text-center text-sm md:text-base">
                         {callStatus === 'idle' && <p className="text-gray-500">Ready to connect</p>}
                         {callStatus === 'ringing' && <p className="text-blue-500 animate-pulse">Ringing...</p>}
                         {callStatus === 'active' && (
                             <div>
                                 <p className="text-green-500">Call in progress</p>
-                                {isProcessing && <p className="text-sm text-gray-500">AI is thinking...</p>}
+                                {isProcessing && <p className="text-xs md:text-sm text-gray-500">AI is thinking...</p>}
                             </div>
                         )}
                         {callStatus === 'chat' && <p className="text-red-500">Call is denied, chat mode is on instead</p>}
@@ -243,35 +243,37 @@ export default function VoiceChat() {
                     </div>
                 </CardContent>
 
-                <CardFooter className="flex justify-center gap-4 p-6">
+                <CardFooter className="flex justify-center gap-4 p-4 md:p-6">
                     {callStatus === 'idle' && (
-                        <Button onClick={initiateCall} className="bg-green-500 hover:bg-green-600">
-                            <PhoneIcon className="mr-2" /> Call Now
+                        <Button onClick={initiateCall} className="bg-green-500 hover:bg-green-600 w-full md:w-auto">
+                            <PhoneIcon className="mr-2 h-4 w-4" /> <span>Call Now</span>
                         </Button>
                     )}
 
                     {(callStatus === 'active' && !isProcessing) && (
-                        <div className='flex gap-5'>
-                            <Button onClick={endCall} className="bg-red-500 hover:bg-red-600">
-                                <PhoneOffIcon className="mr-2" /> End Call
+                        <div className='flex gap-3 w-full'>
+                            <Button onClick={endCall} className="bg-red-500 hover:bg-red-600 flex-1">
+                                <PhoneOffIcon className="mr-2 h-4 w-4" /> <span className="hidden md:inline">End Call</span>
                             </Button>
-                            <Button onClick={stopRecord} className="bg-blue-500 hover:bg-blue-600">
-                                <Send className="mr-2" /> Ask
+                            <Button onClick={stopRecord} className="bg-blue-500 hover:bg-blue-600 flex-1">
+                                <Send className="mr-2 h-4 w-4" /> <span className="hidden md:inline">Ask</span>
                             </Button>
                         </div>
                     )}
 
                     {callStatus === 'chat' && (
-                        <div className="flex flex-col w-full gap-4">
+                        <div className="flex flex-col w-full gap-3">
                             <Textarea
                                 placeholder="Type your message..."
                                 value={input}
                                 onChange={(e) => setInput(e.target.value)}
                                 disabled={isProcessing}
+                                className="min-h-[80px]"
                             />
                             <Button
                                 onClick={handleChatSubmit}
                                 disabled={isProcessing || !input.trim()}
+                                className="w-full"
                             >
                                 {isProcessing ? 'Sending...' : 'Send'}
                             </Button>
@@ -281,17 +283,16 @@ export default function VoiceChat() {
             </Card>
 
             {/* Right Side - Conversation */}
-            <div className="flex-1 flex flex-col bg-white rounded-lg shadow">
+            <div className="flex-1 flex flex-col bg-white rounded-none md:rounded-lg shadow-md border-t md:border-t-0 border-gray-200">
                 <div className="p-4 border-b">
                     <h2 className="text-xl font-semibold">Conversation</h2>
                 </div>
 
-                <div className="flex-1 overflow-y-auto p-4 space-y-4">
+                <div className="flex-1 p-4 space-y-4" style={{ minHeight: '200px' }}>
                     {conversation.map((msg, index) => (
                         <div key={index} className={`flex ${msg.speaker === 'user' ? 'justify-end' : 'justify-start'}`}>
-                            <div className={`max-w-3/4 rounded-lg px-4 py-2 ${msg.speaker === 'user' ? 'bg-blue-500 text-white' : 'bg-gray-200 text-gray-800'
-                                }`}>
-                                <p>{msg.text}</p>
+                            <div className={`max-w-[75%] rounded-lg px-4 py-2 ${msg.speaker === 'user' ? 'bg-blue-500 text-white' : 'bg-gray-200 text-gray-800'}`}>
+                                <p className="break-words">{msg.text}</p>
                             </div>
                         </div>
                     ))}
@@ -308,4 +309,6 @@ export default function VoiceChat() {
             <audio ref={audioRef} />
         </div>
     );
+
+
 }
